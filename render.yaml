@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: parceldesk
+    runtime: python
+    plan: free
+    buildCommand: cd frontend && npm ci && npm run build && cd ../backend && pip install -r requirements.txt
+    startCommand: gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: JWT_EXPIRES_HOURS
+        value: "24"
+      - key: CORS_ORIGINS
+        value: "*"
