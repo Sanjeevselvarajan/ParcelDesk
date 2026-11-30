@@ -9,7 +9,11 @@ DEFAULT_DB_PATH = os.path.join(BASE_DIR, "parcel_service.db")
 
 
 def get_db_path() -> str:
-    return os.environ.get("PARCEL_DB_PATH", DEFAULT_DB_PATH)
+    if os.environ.get("PARCEL_DB_PATH"):
+        return os.environ["PARCEL_DB_PATH"]
+    if os.environ.get("VERCEL"):
+        return "/tmp/parcel_service.db"
+    return DEFAULT_DB_PATH
 
 
 def get_connection() -> sqlite3.Connection:

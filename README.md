@@ -110,4 +110,12 @@ docker build -t parceldesk .
 docker run -p 5000:5000 -e SECRET_KEY="your-random-secret" parceldesk
 ```
 
+### Option D: Deploy to Vercel
+ParcelDesk includes `vercel.json`, `api/index.py`, and root `requirements.txt` for Vercel:
+1. Push the repo to GitHub and import it at **https://vercel.com/new**.
+2. Keep the root directory as `./` (Vercel reads `vercel.json`, builds `frontend/dist`, and deploys `api/index.py`).
+3. Add `SECRET_KEY` in **Project Settings → Environment Variables**.
+
+> **Note on SQLite in Vercel:** Vercel serverless functions use an ephemeral `/tmp` filesystem (`PARCEL_DB_PATH` automatically uses `/tmp/parcel_service.db` when `VERCEL` is set). Demo data is seeded on cold start, and edits persist only for the lifetime of a warm serverless instance. For permanent database storage, deploy the backend on Render/Railway with a persistent disk or connect an external database.
+
 Health check endpoint: `GET /api/health`
