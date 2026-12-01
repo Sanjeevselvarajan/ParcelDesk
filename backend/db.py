@@ -1,5 +1,6 @@
 import os
 import sqlite3
+import tempfile
 import uuid
 from datetime import datetime, timedelta, timezone
 from werkzeug.security import generate_password_hash
@@ -11,8 +12,8 @@ DEFAULT_DB_PATH = os.path.join(BASE_DIR, "parcel_service.db")
 def get_db_path() -> str:
     if os.environ.get("PARCEL_DB_PATH"):
         return os.environ["PARCEL_DB_PATH"]
-    if os.environ.get("VERCEL"):
-        return "/tmp/parcel_service.db"
+    if os.environ.get("VERCEL") or not os.access(BASE_DIR, os.W_OK):
+        return os.path.join(tempfile.gettempdir(), "parcel_service.db")
     return DEFAULT_DB_PATH
 
 
